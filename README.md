@@ -42,17 +42,19 @@ cargo install --path .
 
 ## Usage
 
+All commands below assume you are running them from the repository root (the directory containing `Cargo.toml`).
+
 ### Basic Usage
 
 ```bash
 # Format JSON from stdin
-echo '{"name":"John","age":30}' | jsonfmt
+echo '{"name":"John","age":30}' | cargo run --quiet -- -
 
 # Format JSON from a file
-jsonfmt input.json
+cargo run --quiet -- jsonfmt/tests/fixtures/needs_formatting_messy.json
 
 # Read from stdin explicitly
-jsonfmt -
+cargo run --quiet -- -
 ```
 
 ### Options
@@ -70,7 +72,7 @@ jsonfmt -
 **Input:**
 
 ```bash
-echo '{"name":"John","age":30,"city":"New York","items":[1,2,3]}' | jsonfmt
+echo '{"name":"John","age":30,"city":"New York","items":[1,2,3]}' | cargo run --quiet -- -
 ```
 
 **Output:**
@@ -93,7 +95,7 @@ echo '{"name":"John","age":30,"city":"New York","items":[1,2,3]}' | jsonfmt
 **Input:**
 
 ```bash
-echo '{"name":"John","items":[1,2,3]}' | jsonfmt --indent 4
+echo '{"name":"John","items":[1,2,3]}' | cargo run --quiet -- --indent 4 -
 ```
 
 **Output:**
@@ -114,7 +116,7 @@ echo '{"name":"John","items":[1,2,3]}' | jsonfmt --indent 4
 **Input:**
 
 ```bash
-echo '{"name": "John", "age": 30}' | jsonfmt --compact
+echo '{"name": "John", "age": 30}' | cargo run --quiet -- --compact -
 ```
 
 **Output:**
@@ -126,7 +128,7 @@ echo '{"name": "John", "age": 30}' | jsonfmt --compact
 ### Format a File
 
 ```bash
-jsonfmt data.json > formatted.json
+cargo run --quiet -- data.json > formatted.json
 ```
 
 ### Messy Input File -> Clean Output File
@@ -153,7 +155,7 @@ cat jsonfmt/tests/fixtures/needs_formatting_clean.json
 
 ```bash
 # Invalid JSON will produce an error
-echo '{"invalid json' | jsonfmt
+echo '{"invalid json' | cargo run --quiet -- -
 # Output: Error formatting JSON: Invalid JSON: control character (\u0000-\u001F) found while parsing a string at line 2 column 0
 ```
 
