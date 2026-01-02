@@ -1,0 +1,25 @@
+# Rust / Cargo
+/target/
+**/target/
+
+# Rustfmt backup files
+**/*.rs.bk
+
+# Compiled binaries (in case you build into the repo root)
+/main
+*.exe
+*.dll
+*.so
+*.dylib
+
+# macOS
+.DS_Store
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.swp
+*~
+
+# Local tooling config
+.claude/settings.local.json

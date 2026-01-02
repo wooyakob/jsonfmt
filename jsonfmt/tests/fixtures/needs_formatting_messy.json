@@ -1,0 +1,41 @@
+{
+    "users": [
+        {
+            "id": 1,
+            "name": "Alice",
+            "active": true,
+            "roles": [
+                "admin",
+                "dev"
+            ],
+            "meta": {
+                "last_login": "2025-12-31T23:59:59Z",
+                "score": 12.5
+            }
+        },
+        {
+            "id": 2,
+            "name": "Bob",
+            "active": false,
+            "roles": [
+                "viewer"
+            ],
+            "meta": {
+                "last_login": null,
+                "score": 0
+            }
+        }
+    ],
+    "settings": {
+        "theme": "dark",
+        "features": {
+            "beta": true,
+            "flags": [
+                "a",
+                "b",
+                "c"
+            ]
+        }
+    },
+    "notes": "Line1\nLine2\tTabbed\"Quoted\""
+}

@@ -1,0 +1,1 @@
+{"company":{"name":"ACME Corp","employees":[{"id":1,"name":"Alice","department":"Engineering","skills":["Rust","Python"]},{"id":2,"name":"Bob","department":"Sales","skills":["Communication","Negotiation"]}],"location":{"city":"San Francisco","country":"USA","coordinates":{"lat":37.7749,"lon":-122.4194}}}}
